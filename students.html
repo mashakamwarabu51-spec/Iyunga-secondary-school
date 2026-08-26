@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Students - Iyunga Secondary School</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    .navbar {
+      height: 70px;
+      background: #123b78;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 35px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .school-name {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+       MAIN
+    ========================== */
+
+    .container {
+      width: 95%;
+      max-width: 1500px;
+      margin: 45px auto;
+    }
+
+    .heading-small {
+      text-align: center;
+      color: #6d829e;
+      letter-spacing: 5px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #123b78;
+      font-size: 42px;
+      margin: 0;
+    }
+
+    .orange-line {
+      width: 100px;
+      height: 4px;
+      background: #e5a45b;
+      margin: 20px auto 35px;
+      border-radius: 5px;
+    }
+
+    /* =========================
+       TOP AREA
+    ========================== */
+
+    .top-area {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .register-btn {
+      background: #123b78;
+      color: white;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .register-btn:hover {
+      background: #0d2c5d;
+    }
+
+    .search-box {
+      flex: 1;
+      padding: 15px 18px;
+      border: 1px solid #ccd5e2;
+      border-radius: 7px;
+      font-size: 15px;
+      outline: none;
+      background: white;
+    }
+
+    .search-box:focus {
+      border-color: #123b78;
+      box-shadow: 0 0 0 2px rgba(18,59,120,0.1);
+    }
+
+    /* =========================
+       TABLE
+    ========================== */
+
+    .table-container {
+      background: white;
+      border-radius: 8px;
+      overflow-x: auto;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    table {
+      width: 100%;
+      min-width: 1200px;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #123b78;
+      color: white;
+    }
+
+    th {
+      padding: 16px 12px;
+      text-align: left;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e6eaf0;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #f0f5ff;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #777;
+    }
+
+    .error {
+      text-align: center;
+      padding: 30px;
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    /* =========================
+       ACTION BUTTONS
+    ========================== */
+
+    .action-btn {
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    .view-btn {
+      background: #2563eb;
+    }
+
+    .edit-btn {
+      background: #e59b32;
+    }
+
+    .print-btn {
+      background: #16804b;
+    }
+
+    .delete-btn {
+      background: #c62828;
+    }
+
+    .action-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* =========================
+       MODAL
+    ========================== */
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      overflow-y: auto;
+      padding: 30px 15px;
+    }
+
+    .modal-box {
+      background: white;
+      width: 95%;
+      max-width: 700px;
+      margin: 30px auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      background: #123b78;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .close {
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 25px;
+    }
+
+    /* =========================
+       FORM
+    ========================== */
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 7px;
+      color: #334155;
+    }
+
+    input,
+    select {
+      padding: 12px;
+      border: 1px solid #ccd5e2;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #2168d3;
+    }
+
+    .save-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      background: #1c65d4;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .save-btn:hover {
+      background: #0d2c5d;
+    }
+
+    /* =========================
+       DETAILS
+    ========================== */
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .detail-item {
+      padding: 12px;
+      background: #f5f7fb;
+      border-radius: 6px;
+    }
+
+    .detail-label {
+      display: block;
+      color: #6b7280;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-weight: bold;
+      color: #123b78;
+    }
+
+    .modal-footer {
+      padding: 20px 25px;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-footer button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      background: #777;
+      color: white;
+    }
+
+    .modal-print {
+      background: #16804b;
+      color: white;
+    }
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media (max-width: 700px) {
+
+      .navbar {
+        padding: 0 15px;
+      }
+
+      .school-name {
+        font-size: 17px;
+      }
+
+      .nav-links a {
+        margin-left: 10px;
+        font-size: 13px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .top-area {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .form-grid,
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+    }
+
+    /* =========================
+       PRINT
+    ========================== */
+
+    @media print {
+
+      body * {
+        visibility: hidden;
+      }
+
+      #printArea,
+      #printArea * {
+        visibility: visible;
+      }
+
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 30px;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <div class="navbar no-print">
+
+    <div class="school-name">
+      Iyunga Secondary School
+    </div>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="students.html">Students</a>
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+
+  <div class="container">
+
+    <div class="heading-small">
+      STUDENT MANAGEMENT
+    </div>
+
+    <h1>Registered Students</h1>
+
+    <div class="orange-line"></div>
+
+
+    <div class="top-area no-print">
+
+      <button class="register-btn" onclick="registerStudent()">
+        + Register New Student
+      </button>
+
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search by student ID, name, class, stream or phone..."
+        oninput="searchStudents()"
+      >
+
+    </div>
+
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Student ID</th>
+            <th>Full Name</th>
+            <th>Gender</th>
+            <th>Date of Birth</th>
+            <th>Class</th>
+            <th>Stream</th>
+            <th>Parent / Guardian</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th class="no-print">Actions</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="studentsTable">
+
+          <tr>
+            <td colspan="10" class="loading">
+              Loading students...
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       VIEW MODAL
+  ========================== -->
+
+  <div id="viewModal" class="modal no-print">
+
+    <div class="modal-box">
+
+      <div class="modal-header">
+
+        <h2>Student Details</h2>
+
+        <span class="close" onclick="closeModal('viewModal')">
+          &times;
+        </span>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div id="studentDetails" class="details-grid">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          class="modal-print"
+          onclick="printCurrentStudent()">
+          🖨 Print
+        </button>
+
+        <button
+          class="close-btn"
+          onclick="closeModal('viewModal')">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       EDIT MODAL
+  ========================== -->
+
+  <div id="editModal" class="modal no-print">
+
+    <div class="modal-box">
+
+      <div class="modal-header">
+
+        <h2>Edit Student Information</h2>
+
+        <span class="close" onclick="closeModal('editModal')">
+          &times;
+        </span>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <form id="editForm">
+
+          <input
+            type="hidden"
+            id="editId"
+          >
+
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label>Student ID</label>
+
+              <input
+                type="text"
+                id="editStudentId"
+                required
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Full Name</label>
+
+              <input
+                type="text"
+                id="editFullName"
+                required
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Gender</label>
+
+              <select id="editGender">
+
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+
+              </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Date of Birth</label>
+
+              <input
+                type="date"
+                id="editDob"
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Class</label>
+
+              <select id="editClass">
+
+                <option value="">Select Class</option>
+                <option value="Form 1">Form 1</option>
+                <option value="Form 2">Form 2</option>
+                <option value="Form 3">Form 3</option>
+                <option value="Form 4">Form 4</option>
+                <option value="Form 5">Form 5</option>
+                <option value="Form 6">Form 6</option>
+
+              </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Stream</label>
+
+              <input
+                type="text"
+                id="editStream"
+                placeholder="e.g. PCM"
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Parent / Guardian</label>
+
+              <input
+                type="text"
+                id="editParentName"
+              >
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label>Phone</label>
+
+              <input
+                type="text"
+                id="editPhone"
+              >
+
+            </div>
+
+
+            <div class="form-group full">
+
+              <label>Address</label>
+
+              <input
+                type="text"
+                id="editAddress"
+              >
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="submit"
+            class="save-btn">
+            Save Changes
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       PRINT AREA
+  ========================== -->
+
+  <div id="printArea" style="display:none;"></div>
+
+
+  <script>
+
+    let students = [];
+    let currentStudent = null;
+
+
+    /* =================================
+       LOAD STUDENTS
+    ================================= */
+
+    async function loadStudents() {
+
+      const table = document.getElementById("studentsTable");
+
+      table.innerHTML = `
+        <tr>
+          <td colspan="10" class="loading">
+            Loading students...
+          </td>
+        </tr>
+      `;
+
+      try {
+
+        const response = await fetch("/api/students", {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to load students");
+        }
+
+        students = await response.json();
+
+        displayStudents(students);
+
+      } catch (error) {
+
+        console.error(error);
+
+        table.innerHTML = `
+          <tr>
+            <td colspan="10" class="error">
+              Failed to load students.
+              <br><br>
+              Make sure server.js is running.
+            </td>
+          </tr>
+        `;
+
+      }
+
+    }
+
+
+    /* =================================
+       DISPLAY STUDENTS
+    ================================= */
+
+    function displayStudents(data) {
+
+      const table = document.getElementById("studentsTable");
+
+      if (!data || data.length === 0) {
+
+        table.innerHTML = `
+          <tr>
+            <td colspan="10" class="loading">
+              No students found.
+            </td>
+          </tr>
+        `;
+
+        return;
+      }
+
+
+      table.innerHTML = data.map(student => `
+
+        <tr>
+
+          <td>
+            ${safe(student.studentId)}
+          </td>
+
+          <td>
+            ${safe(student.fullName)}
+          </td>
+
+          <td>
+            ${safe(student.gender)}
+          </td>
+
+          <td>
+            ${safe(student.dob)}
+          </td>
+
+          <td>
+            ${safe(student.studentClass)}
+          </td>
+
+          <td>
+            ${safe(student.stream)}
+          </td>
+
+          <td>
+            ${safe(student.parentName)}
+          </td>
+
+          <td>
+            ${safe(student.phone)}
+          </td>
+
+          <td>
+            ${safe(student.address)}
+          </td>
+
+          <td class="no-print">
+
+            <button
+              class="action-btn view-btn"
+              onclick="viewStudent(${student.id})">
+              View
+            </button>
+
+            <button
+              class="action-btn edit-btn"
+              onclick="editStudent(${student.id})">
+              Edit
+            </button>
+
+            <button
+              class="action-btn print-btn"
+              onclick="printStudent(${student.id})">
+              Print
+            </button>
+
+            <button
+              class="action-btn delete-btn"
+              onclick="deleteStudent(${student.id})">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      `).join("");
+
+    }
+
+
+    /* =================================
+       SEARCH
+    ================================= */
+
+    function searchStudents() {
+
+      const search =
+        document
+          .getElementById("searchInput")
+          .value
+          .toLowerCase()
+          .trim();
+
+
+      if (!search) {
+
+        displayStudents(students);
+
+        return;
+      }
+
+
+      const results = students.filter(student => {
+
+        return [
+
+          student.studentId,
+          student.fullName,
+          student.gender,
+          student.dob,
+          student.studentClass,
+          student.stream,
+          student.parentName,
+          student.phone,
+          student.address
+
+        ]
+        .join(" ")
+        .toLowerCase()
+        .includes(search);
+
+      });
+
+
+      displayStudents(results);
+
+    }
+
+
+    /* =================================
+       VIEW STUDENT
+    ================================= */
+
+    async function viewStudent(id) {
+
+      try {
+
+        const student = await getStudent(id);
+
+        if (!student) return;
+
+        currentStudent = student;
+
+
+        document.getElementById("studentDetails").innerHTML = `
+
+          <div class="detail-item">
+            <span class="detail-label">Student ID</span>
+            <span class="detail-value">${safe(student.studentId)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value">${safe(student.fullName)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Gender</span>
+            <span class="detail-value">${safe(student.gender)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Date of Birth</span>
+            <span class="detail-value">${safe(student.dob)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Class</span>
+            <span class="detail-value">${safe(student.studentClass)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Stream</span>
+            <span class="detail-value">${safe(student.stream)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Parent / Guardian</span>
+            <span class="detail-value">${safe(student.parentName)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Phone</span>
+            <span class="detail-value">${safe(student.phone)}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Address</span>
+            <span class="detail-value">${safe(student.address)}</span>
+          </div>
+
+        `;
+
+
+        document.getElementById("viewModal").style.display = "block";
+
+      } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to open student: " + error.message);
+
+      }
+
+    }
+
+
+    /* =================================
+       EDIT STUDENT
+    ================================= */
+
+    async function editStudent(id) {
+
+      try {
+
+        const student = await getStudent(id);
+
+        if (!student) return;
+
+        document.getElementById("editId").value =
+          student.id || "";
+
+        document.getElementById("editStudentId").value =
+          student.studentId || "";
+
+        document.getElementById("editFullName").value =
+          student.fullName || "";
+
+        document.getElementById("editGender").value =
+          student.gender || "";
+
+        document.getElementById("editDob").value =
+          student.dob || "";
+
+        document.getElementById("editClass").value =
+          student.studentClass || "";
+
+        document.getElementById("editStream").value =
+          student.stream || "";
+
+        document.getElementById("editParentName").value =
+          student.parentName || "";
+
+        document.getElementById("editPhone").value =
+          student.phone || "";
+
+        document.getElementById("editAddress").value =
+          student.address || "";
+
+
+        document.getElementById("editModal").style.display = "block";
+
+      } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to open student: " + error.message);
+
+      }
+
+    }
+
+
+    /* =================================
+       SAVE EDIT
+    ================================= */
+
+    document
+      .getElementById("editForm")
+      .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+
+        const id =
+          document.getElementById("editId").value;
+
+
+        const updatedStudent = {
+
+          studentId:
+            document.getElementById("editStudentId").value.trim(),
+
+          fullName:
+            document.getElementById("editFullName").value.trim(),
+
+          gender:
+            document.getElementById("editGender").value,
+
+          dob:
+            document.getElementById("editDob").value,
+
+          studentClass:
+            document.getElementById("editClass").value,
+
+          stream:
+            document.getElementById("editStream").value.trim(),
+
+          parentName:
+            document.getElementById("editParentName").value.trim(),
+
+          phone:
+            document.getElementById("editPhone").value.trim(),
+
+          address:
+            document.getElementById("editAddress").value.trim()
+
+        };
+
+
+        try {
+
+          const response = await fetch(
+            "/api/students/" + encodeURIComponent(id),
+            {
+              method: "PUT",
+
+              headers: {
+                "Content-Type": "application/json"
+              },
+
+              body: JSON.stringify(updatedStudent)
+            }
+          );
+
+
+          const result = await response.json();
+
+
+          if (!response.ok) {
+
+            throw new Error(
+              result.error ||
+              result.message ||
+              "Failed to update student"
+            );
+
+          }
+
+
+          alert("Student information updated successfully.");
+
+          closeModal("editModal");
+
+          await loadStudents();
+
+        } catch (error) {
+
+          console.error(error);
+
+          alert("Failed to update student: " + error.message);
+
+        }
+
+      });
+
+
+    /* =================================
+       GET SINGLE STUDENT
+    ================================= */
+
+    async function getStudent(id) {
+
+      const response = await fetch(
+        "/api/students/" + encodeURIComponent(id),
+        {
+          cache: "no-store"
+        }
+      );
+
+
+      if (!response.ok) {
+
+        const text = await response.text();
+
+        let message = "Student not found.";
+
+        try {
+
+          const data = JSON.parse(text);
+
+          message =
+            data.error ||
+            data.message ||
+            message;
+
+        } catch (e) {}
+
+        throw new Error(message);
+
+      }
+
+
+      return await response.json();
+
+    }
+
+
+    /* =================================
+       DELETE STUDENT
+    ================================= */
+
+    async function deleteStudent(id) {
+
+      const student = students.find(
+        s => String(s.id) === String(id)
+      );
+
+
+      if (!student) return;
+
+
+      const confirmed = confirm(
+        "Are you sure you want to delete " +
+        (student.fullName || "this student") +
+        "?"
+      );
+
+
+      if (!confirmed) return;
+
+
+      try {
+
+        const response = await fetch(
+          "/api/students/" + encodeURIComponent(id),
+          {
+            method: "DELETE"
+          }
+        );
+
+
+        const result = await response.json();
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            result.error ||
+            result.message ||
+            "Failed to delete student"
+          );
+
+        }
+
+
+        alert("Student deleted successfully.");
+
+        await loadStudents();
+
+      } catch (error) {
+
+        console.error(error);
+
+        alert(
+          "Failed to delete student: " +
+          error.message
+        );
+
+      }
+
+    }
+
+
+    /* =================================
+       PRINT STUDENT
+    ================================= */
+
+    async function printStudent(id) {
+
+      try {
+
+        const student = await getStudent(id);
+
+        currentStudent = student;
+
+        printStudentData(student);
+
+      } catch (error) {
+
+        alert(
+          "Failed to print student: " +
+          error.message
+        );
+
+      }
+
+    }
+
+
+    function printCurrentStudent() {
+
+      if (!currentStudent) {
+
+        alert("No student selected.");
+
+        return;
+      }
+
+      printStudentData(currentStudent);
+
+    }
+
+
+    function printStudentData(student) {
+
+      const printArea =
+        document.getElementById("printArea");
+
+
+      printArea.style.display = "block";
+
+
+      printArea.innerHTML = `
+
+        <div style="text-align:center;">
+
+          <h1 style="color:#123b78;">
+            IYUNGA SECONDARY SCHOOL
+          </h1>
+
+          <h2>
+            STUDENT INFORMATION
+          </h2>
+
+          <hr>
+
+        </div>
+
+
+        <table style="
+          width:100%;
+          border-collapse:collapse;
+          margin-top:30px;
+        ">
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Student ID</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.studentId)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Full Name</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.fullName)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Gender</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.gender)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Date of Birth</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.dob)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Class</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.studentClass)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Stream</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.stream)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Parent / Guardian</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.parentName)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Phone</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.phone)}
+            </td>
+          </tr>
+
+
+          <tr>
+            <td style="padding:12px;border:1px solid #ccc;">
+              <b>Address</b>
+            </td>
+
+            <td style="padding:12px;border:1px solid #ccc;">
+              ${safe(student.address)}
+            </td>
+          </tr>
+
+        </table>
+
+
+        <br><br>
+
+        <p>
+          <b>School:</b> Iyunga Secondary School
+        </p>
+
+      `;
+
+
+      window.print();
+
+
+      setTimeout(() => {
+
+        printArea.style.display = "none";
+
+      }, 1000);
+
+    }
+
+
+    /* =================================
+       REGISTER NEW STUDENT
+    ================================= */
+
+    function registerStudent() {
+
+      window.location.href = "register.html";
+
+    }
+
+
+    /* =================================
+       CLOSE MODAL
+    ================================= */
+
+    function closeModal(id) {
+
+      document.getElementById(id).style.display = "none";
+
+    }
+
+
+    window.onclick = function(event) {
+
+      if (event.target.classList.contains("modal")) {
+
+        event.target.style.display = "none";
+
+      }
+
+    };
+
+
+    /* =================================
+       SECURITY / SAFE TEXT
+    ================================= */
+
+    function safe(value) {
+
+      if (
+        value === null ||
+        value === undefined ||
+        value === ""
+      ) {
+        return "-";
+      }
+
+
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* =================================
+       START
+    ================================= */
+
+    loadStudents();
+
+  </script>
+
+</body>
+</html>

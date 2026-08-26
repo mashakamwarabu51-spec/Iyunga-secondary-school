@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subjects - Iyunga Secondary School</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        nav {
+            background: #123b73;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #123b73;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            background: #123b73;
+        }
+
+        .edit {
+            background: #ef8b00;
+        }
+
+        .delete {
+            background: #c62828;
+        }
+
+        .cancel {
+            background: #777;
+        }
+
+        .search {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #123b73;
+            color: white;
+            padding: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        @media(max-width:800px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <h2>IYUNGA SECONDARY SCHOOL</h2>
+
+    <div>
+        <a href="index.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="classes.html">Classes</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="dashboard.html">Dashboard</a>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Subjects</h1>
+
+
+    <div class="card">
+
+        <h2 id="formTitle">Register New Subject</h2>
+
+        <form id="subjectForm">
+
+            <input type="hidden" id="subjectId">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Subject Code</label>
+                    <input type="text" id="subjectCode" required>
+                </div>
+
+                <div>
+                    <label>Subject Name</label>
+                    <input type="text" id="subjectName" required>
+                </div>
+
+                <div>
+                    <label>Department</label>
+                    <input type="text" id="department">
+                </div>
+
+            </div>
+
+            <br>
+
+            <button type="submit" id="saveBtn">
+                Register Subject
+            </button>
+
+            <button
+                type="button"
+                class="cancel"
+                id="cancelBtn"
+                style="display:none"
+                onclick="cancelEdit()">
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Registered Subjects</h2>
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="searchSubjects"
+                placeholder="Search subject by code, name or department..."
+                onkeyup="searchSubjects()">
+
+        </div>
+
+
+        <table id="subjectsTable">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="subjectsBody"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let subjects = [];
+
+const form =
+    document.getElementById("subjectForm");
+
+
+async function loadSubjects() {
+
+    try {
+
+        const response =
+            await fetch("/api/subjects");
+
+        if (!response.ok) {
+            throw new Error("Failed to load subjects");
+        }
+
+        subjects =
+            await response.json();
+
+        displaySubjects(subjects);
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Failed to load subjects.");
+
+    }
+}
+
+
+function displaySubjects(data) {
+
+    const body =
+        document.getElementById("subjectsBody");
+
+    body.innerHTML = "";
+
+    if (!data || data.length === 0) {
+
+        body.innerHTML = `
+            <tr>
+                <td colspan="5">
+                    No subjects registered yet.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    data.forEach(subject => {
+
+        const row =
+            document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>${subject.id ?? ""}</td>
+
+            <td>
+                ${subject.subjectCode ??
+                  subject.code ??
+                  ""}
+            </td>
+
+            <td>
+                ${subject.subjectName ??
+                  subject.name ??
+                  ""}
+            </td>
+
+            <td>
+                ${subject.department ?? ""}
+            </td>
+
+            <td>
+
+                <div class="actions">
+
+                    <button
+                        class="edit"
+                        onclick="editSubject(${subject.id})">
+                        Edit
+                    </button>
+
+                    <button
+                        class="delete"
+                        onclick="deleteSubject(${subject.id})">
+                        Delete
+                    </button>
+
+                </div>
+
+            </td>
+
+        `;
+
+        body.appendChild(row);
+
+    });
+
+}
+
+
+function searchSubjects() {
+
+    const keyword =
+        document
+        .getElementById("searchSubjects")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const filtered =
+        subjects.filter(subject => {
+
+            return Object
+                .values(subject)
+                .join(" ")
+                .toLowerCase()
+                .includes(keyword);
+
+        });
+
+    displaySubjects(filtered);
+}
+
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const id =
+        document.getElementById("subjectId").value;
+
+    const subjectCode =
+        document
+        .getElementById("subjectCode")
+        .value
+        .trim();
+
+    const subjectName =
+        document
+        .getElementById("subjectName")
+        .value
+        .trim();
+
+    const department =
+        document
+        .getElementById("department")
+        .value
+        .trim();
+
+
+    if (!subjectCode || !subjectName) {
+
+        alert(
+            "Subject Code and Subject Name are required."
+        );
+
+        return;
+    }
+
+
+    const data = {
+        subjectCode,
+        subjectName,
+        department
+    };
+
+
+    try {
+
+        let response;
+
+
+        if (id) {
+
+            response =
+                await fetch(`/api/subjects/${id}`, {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+
+                });
+
+        } else {
+
+            response =
+                await fetch("/api/subjects", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+
+                });
+
+        }
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            alert(
+                result.message ||
+                "Operation failed."
+            );
+
+            return;
+        }
+
+
+        alert(
+            result.message ||
+            "Subject saved successfully."
+        );
+
+
+        resetForm();
+
+        loadSubjects();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Server connection error.");
+
+    }
+
+});
+
+
+function editSubject(id) {
+
+    const subject =
+        subjects.find(
+            s => Number(s.id) === Number(id)
+        );
+
+    if (!subject) return;
+
+
+    document.getElementById("subjectId").value =
+        subject.id;
+
+    document.getElementById("subjectCode").value =
+        subject.subjectCode ??
+        subject.code ??
+        "";
+
+    document.getElementById("subjectName").value =
+        subject.subjectName ??
+        subject.name ??
+        "";
+
+    document.getElementById("department").value =
+        subject.department ??
+        "";
+
+
+    document.getElementById("formTitle").textContent =
+        "Edit Subject";
+
+    document.getElementById("saveBtn").textContent =
+        "Update Subject";
+
+    document.getElementById("cancelBtn").style.display =
+        "inline-block";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function cancelEdit() {
+    resetForm();
+}
+
+
+function resetForm() {
+
+    form.reset();
+
+    document.getElementById("subjectId").value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Register New Subject";
+
+    document.getElementById("saveBtn").textContent =
+        "Register Subject";
+
+    document.getElementById("cancelBtn").style.display =
+        "none";
+}
+
+
+async function deleteSubject(id) {
+
+    if (!confirm(
+        "Are you sure you want to delete this subject?"
+    )) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/subjects/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            alert(
+                result.message ||
+                "Failed to delete subject."
+            );
+
+            return;
+        }
+
+
+        alert(
+            result.message ||
+            "Subject deleted successfully."
+        );
+
+
+        loadSubjects();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Server connection error.");
+
+    }
+
+}
+
+
+loadSubjects();
+
+</script>
+
+</body>
+</html>

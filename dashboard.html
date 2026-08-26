@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Iyunga Secondary School</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #173b78;
+            color: white;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .school-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ffd166;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading small {
+            letter-spacing: 5px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .heading h1 {
+            color: #173b78;
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .line {
+            width: 70px;
+            height: 4px;
+            background: #d7a34a;
+            margin: 12px auto;
+            border-radius: 5px;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #173b78;
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .number {
+            font-size: 38px;
+            font-weight: bold;
+            color: #173b78;
+        }
+
+        /* =========================
+           QUICK MANAGEMENT
+        ========================= */
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 45px;
+        }
+
+        .quick-links a {
+            text-decoration: none;
+            background: #173b78;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .quick-links a:hover {
+            background: #0f2b5b;
+        }
+
+        /* =========================
+           STUDENTS TABLE
+        ========================= */
+
+        .students-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .view-btn {
+            background: #173b78;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #173b78;
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="school-name">
+        Iyunga Secondary School
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="teachers.html">Teachers</a>
+        <a href="classes.html">Classes</a>
+        <a href="subjects.html">Subjects</a>
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container">
+
+    <div class="heading">
+
+        <small>SCHOOL MANAGEMENT SYSTEM</small>
+
+        <h1>Dashboard</h1>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div id="errorMessage" class="error"></div>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================= -->
+
+    <div class="stats">
+
+        <div class="card">
+
+            <div class="icon">👨‍🎓</div>
+
+            <h3>Total Students</h3>
+
+            <div id="studentCount" class="number">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">👨‍🏫</div>
+
+            <h3>Total Teachers</h3>
+
+            <div id="teacherCount" class="number">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🏫</div>
+
+            <h3>Total Classes</h3>
+
+            <div id="classCount" class="number">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>Total Subjects</h3>
+
+            <div id="subjectCount" class="number">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         QUICK MANAGEMENT
+    ========================= -->
+
+    <h2 class="section-title">
+        Quick Management
+    </h2>
+
+    <div class="quick-links">
+
+        <a href="students.html">
+            👨‍🎓 Manage Students
+        </a>
+
+        <a href="teachers.html">
+            👨‍🏫 Manage Teachers
+        </a>
+
+        <a href="classes.html">
+            🏫 Manage Classes
+        </a>
+
+        <a href="subjects.html">
+            📚 Manage Subjects
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         REGISTERED STUDENTS
+    ========================= -->
+
+    <div class="students-box">
+
+        <div class="table-header">
+
+            <h2 class="section-title">
+                Recently Registered Students
+            </h2>
+
+            <a href="students.html" class="view-btn">
+                View All Students
+            </a>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Gender</th>
+                    <th>Class</th>
+                    <th>Stream</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="studentsTable">
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        Loading students...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    // =====================================
+    // LOAD DASHBOARD STATISTICS
+    // =====================================
+
+    async function loadDashboard() {
+
+        try {
+
+            const response = await fetch("/api/dashboard");
+
+            if (!response.ok) {
+                throw new Error("Failed to load dashboard");
+            }
+
+            const data = await response.json();
+
+            console.log("Dashboard data:", data);
+
+            // IMPORTANT:
+            // These names match server.js exactly
+
+            document.getElementById("studentCount").textContent =
+                data.students ?? 0;
+
+            document.getElementById("teacherCount").textContent =
+                data.teachers ?? 0;
+
+            document.getElementById("classCount").textContent =
+                data.classes ?? 0;
+
+            document.getElementById("subjectCount").textContent =
+                data.subjects ?? 0;
+
+        } catch (error) {
+
+            console.error("Dashboard error:", error);
+
+            showError("Failed to load dashboard data.");
+
+        }
+
+    }
+
+
+    // =====================================
+    // LOAD RECENT STUDENTS
+    // =====================================
+
+    async function loadStudents() {
+
+        const table = document.getElementById("studentsTable");
+
+        try {
+
+            const response = await fetch("/api/students");
+
+            if (!response.ok) {
+                throw new Error("Failed to load students");
+            }
+
+            const students = await response.json();
+
+            console.log("Students:", students);
+
+            if (!Array.isArray(students) || students.length === 0) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+
+            // Show latest 5 students
+
+            const recentStudents = students.slice(0, 5);
+
+
+            table.innerHTML = recentStudents.map(student => `
+
+                <tr>
+
+                    <td>
+                        ${escapeHTML(student.studentId || "")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(student.fullName || "")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(student.gender || "")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(student.studentClass || "")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(student.stream || "")}
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+
+        } catch (error) {
+
+            console.error("Students error:", error);
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty">
+                        Failed to load students.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+    }
+
+
+    // =====================================
+    // SHOW ERROR
+    // =====================================
+
+    function showError(message) {
+
+        const errorBox =
+            document.getElementById("errorMessage");
+
+        errorBox.textContent = message;
+
+        errorBox.style.display = "block";
+
+    }
+
+
+    // =====================================
+    // SECURITY
+    // =====================================
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    // =====================================
+    // START
+    // =====================================
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        loadDashboard();
+
+        loadStudents();
+
+    });
+
+</script>
+
+</body>
+</html>
